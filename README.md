@@ -6,16 +6,16 @@ Bot para Discord desenvolvido em Elixir utilizando o framework Nostrum.
 
 O bot implementa os seguintes comandos:
 
-| Comando                            | Descrição                                      |
-| ---------------------------------- | ---------------------------------------------- |
-| `!ping`                            | Responde com Pong                              |
-| `!help`                            | Lista os comandos disponíveis                  |
-| `!clima <cidade>`                  | Consulta clima real utilizando Open-Meteo API  |
-| `!conv <valor> <origem> <destino>` | Conversão monetária utilizando Frankfurter API |
-| `!pais <pais>`                     | Combina RestCountries API + Open-Meteo API     |
-| `!lembrar <texto>`                 | Salva lembretes localmente                     |
-| `!lembretes`                       | Lista lembretes salvos                         |
-| comandos inválidos                 | Tratamento de erros                            |
+| Comando                  | Descrição                                          |
+| ------------------------ | -------------------------------------------------- |
+| `!piada`                 | Retorna uma piada aleatória utilizando API externa |
+| `!cep 60165121`          | Consulta informações de CEP utilizando ViaCEP      |
+| `!traduz hello pt`       | Traduz textos utilizando MyMemory Translation API  |
+| `!filme interstellar`    | Combina duas APIs (TVMaze + OpenLibrary)           |
+| `!anotar estudar elixir` | Salva anotações localmente em JSON                 |
+| `!anotacoes`             | Lista anotações persistidas                        |
+| `!help`                  | Mostra os comandos disponíveis                     |
+| comandos inválidos       | Tratamento de erros                                |
 
 ---
 
@@ -25,9 +25,10 @@ O bot implementa os seguintes comandos:
 * Nostrum
 * HTTPoison
 * Jason
-* Open-Meteo API
-* Frankfurter API
-* RestCountries API
+* ViaCEP API
+* MyMemory Translation API
+* TVMaze API
+* OpenLibrary API
 
 ---
 
@@ -71,27 +72,27 @@ mix run --no-halt
 # Exemplos de Uso
 
 ```bash
-!ping
+!piada
 ```
 
 ```bash
-!clima fortaleza
+!cep 60165121
 ```
 
 ```bash
-!conv 10 USD BRL
+!traduz hello pt
 ```
 
 ```bash
-!pais japan
+!filme interstellar
 ```
 
 ```bash
-!lembrar estudar elixir
+!anotar estudar elixir
 ```
 
 ```bash
-!lembretes
+!anotacoes
 ```
 
 ---
@@ -106,6 +107,26 @@ mix run --no-halt
 * Consumo de APIs REST
 * Organização modular
 * Tratamento de erros
+
+---
+
+# APIs Utilizadas
+
+## ViaCEP
+
+Consulta de endereços a partir de CEP.
+
+## MyMemory Translation API
+
+Tradução de textos.
+
+## TVMaze API
+
+Busca informações de filmes e séries.
+
+## OpenLibrary API
+
+Busca obras relacionadas utilizando resultado da TVMaze API.
 
 ---
 
