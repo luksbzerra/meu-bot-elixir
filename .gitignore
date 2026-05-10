@@ -1,0 +1,11 @@
+# Dependências e build
+/_build/
+/deps/
+*.ez
+
+# Arquivos locais
+/data/lembretes.json
+.env
+
+# ElixirLS
+/.elixir_ls/
